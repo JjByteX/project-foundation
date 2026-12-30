@@ -72,6 +72,10 @@ Wait for human to decide whether to reset the session or continue.
   something the system already has a way of doing.
 - If an existing pattern seems wrong → flag it to the human. Do not
   quietly replace it or work around it.
+- Share code when the copies must change together. Leave copies that
+  change for different reasons.
+- Before changing copied code → find the other copies and check
+  whether each needs the same change.
 
 ### 8. STAY ON PURPOSE
 - Before starting any task → restate the core objective of the
