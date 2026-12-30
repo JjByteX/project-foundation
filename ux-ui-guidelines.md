@@ -13,6 +13,10 @@
    Use what already exists and what users already know.
 5. Never hardcode icons. Always specify the icon library, icon name,
    and placement. Let the human implement icons from their own system.
+6. Fix the cause, not only the spot. Search for the same cause
+   elsewhere and report where it appears.
+7. State what was not previewed or tested. Never imply that a visual
+   fix was seen.
 
 ---
 ## CORE PHILOSOPHY
@@ -148,6 +152,11 @@ Use a side panel / drawer only when:
 Never use a long right panel or side panel for content that fits naturally
 inside a centered modal. Prefer the smaller, more focused pattern.
 
+**Scrolling inside menus and modals:**
+- When the corners are rounded, the frame stays still and only the
+  inner area scrolls.
+- The scrollbar never touches a rounded corner.
+
 **Help & FAQ and Settings:**
 - Neither is always needed. Add Settings only if there is something
   to configure, and Help & FAQ only if users need guidance. If
@@ -202,6 +211,10 @@ vague words that produce generic output. When a style is requested:
 **Shadows:** only on elements that float above the page (menus,
 modals, toasts). One shadow token. None on cards, panels, or buttons.
 
+**Project material:** if the project already uses its own material
+(for example glass), keep it, even where it differs from the shadow
+and gradient rules above. Do not strip or flatten it.
+
 **Text on images:** if text sits over an image, reveal it with a
 linear blur behind the text that fades out across the image. Not a
 color gradient overlay. Blur strength is a token.
@@ -253,12 +266,20 @@ confirm these states exist where applicable:
 - Loading / in-progress
 - Success / confirmation
 - Error / failure (with a specific message — not "something went wrong")
-- Empty (when there is no data to show)
+- Empty (when there is no data to show). Hide an empty section
+  unless the user can act on it there
 - Disabled / gated — when required fields are incomplete or conditions
   are not yet met, primary actions must be visibly disabled. Do not
   allow progression until all required inputs are valid. Clearly
   indicate what is missing — do not leave the user guessing why
   the action is unavailable.
+
+**Visibility:**
+- Anything that opens something must look clickable without hover.
+  No unstyled links or buttons.
+- Check every control on every surface it sits on (page, dark card,
+  modal, menu), in both light and dark mode.
+- An enabled control must never look disabled.
 
 ---
 ## RESPONSIVE RULES
@@ -271,6 +292,10 @@ confirm these states exist where applicable:
   (no sidebars, no hover-dependent interactions, no tiny tap targets)
 - Flag any layout that will break at a different screen size
   before implementing it
+- Do not stretch a mobile layout across a desktop. Place related
+  sections side by side
+- Grids of small items add columns as the width grows. They never
+  spread a fixed number of columns apart
 
 ---
 ## TYPOGRAPHY RULES
@@ -324,6 +349,12 @@ navigating to a sub-section is a consistency failure.
   of which page or section the user is on
 - The same component must look and behave identically everywhere
   it appears in the interface
+- Before styling anything, find the existing component and use it.
+  Never build a look-alike
+- To fit a new surface, change only its tokens (tint, text color,
+  rim). Never change its material, shape, or states
+- A request to fix how something looks is not permission to
+  redesign it
 - Spacing, font sizes, colors, and border radius must come from
   a defined set of values — never arbitrary numbers
 - If a value is used once → it must be reused everywhere that
@@ -470,6 +501,13 @@ products. Do not default to patterns already known from training.
 - Use a separate card only when the item is independently meaningful,
   has its own state, or needs its own user action.
 
+**Lists:**
+- Lists are full-width rows divided by straight lines, on desktop
+  and mobile.
+- Each row fills its container. Never let a row shrink to the width
+  of its text.
+- Rows separated by dividers have no rounded corners.
+
 **Card nesting:**
 - Never place a card inside another card. An outer card that contains
   an inner card adds visual depth without adding meaning — it creates
@@ -535,6 +573,8 @@ products. Do not default to patterns already known from training.
 - Do not place primary actions in unexpected locations without flagging
 - Do not hardcode icons — always reference a library and ask if unsure
 - Do not add explanatory text to labels users already understand
+- When removing explanatory text, do not remove consequences,
+  errors, data, or format help
 - Do not build UI for a step that can be automated
 - Do not duplicate calls to action — if a Sign In link exists in
   the header, there is no Sign In button elsewhere on the same screen.
